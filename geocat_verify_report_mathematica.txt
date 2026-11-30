@@ -1,0 +1,177 @@
+GeoCatVerify`RunGeoCatVerify[];
+
+Verification of Appendix A of "Geometric bifurcation theory" (Jeffrey & Pereira)
+
+Each check is exact symbolic algebra on a general field written as in (4.2).
+
+
+A1.1    PASS  0.01s    G-branch 1-jet from a general f
+
+                       (A.2)->(4.5) [G0trans->Gjet]; det DPhi(0) = (A.3) [G0transcon]
+
+A1.2    PASS  0.00s    rescaling (x,y,t)->(x/|T|,y,t/|T|) gives the G0 1-jet, both signs of T
+
+                       (4.5)->(4.7) [Gjet->G0jet], delta = D/T^2
+
+A1.3    PASS  0.00s    I+ : Df = alpha*Id, time rescaling psi = 1/|alpha| gives +-(x,y)
+
+                       (4.8) [Ijet], proof of Prop 4.6
+
+A1.4    PASS  0.00s    I- : (A.4) gives (y, x) when tr Df = 0, [Df]^2 = alpha^2 Id, a01 != 0
+
+                       (A.4)->(4.8) [Itrans->Ijet]; det DPhi(0) = |alpha| a01
+
+A1.5    PASS  0.00s    I- with a01 = 0 != b10: (A.4) after the exchange (A.1)
+
+                       (A.4)+(A.1) [Itrans, swap]
+
+A1.6    PASS  0.00s    I- with a01 = b10 = 0, alpha = a10 = -b01: (A.5) gives (y, x), both signs of alpha
+
+                       (A.5)->(4.8) [Itrans00->Ijet]
+
+A2.1    PASS  0.05s    fold 2-jet (y + q1 x^2, +-y) from a general f with det Df = 0 != tr Df, a01 != 0
+
+                       (A.6)->(4.9) with q1 from (4.10) [Gtrans1->G1, Gq1]
+
+A2.2    PASS  0.01s    (A.6) and (4.10) also hold when b01 = 0 or a10 = 0, with eta^2 chi/u expanded as noted after (4.10)
+
+                       (A.6)->(4.9), (4.10) and the note after it [Gtrans1, Gq1]
+
+A2.3    PASS  0.01s    a01 = 0 != b10: (A.6) after the exchange (A.1), both sub-cases
+
+                       (A.6)+(A.1) [Gtrans1, swap]; the swap a_ij <-> b_ji after (4.10)
+
+A2.4    PASS  0.00s    a01 = b10 = 0, b01 != 0: (A.7) gives (4.9) with q1 = a20/(2|b01|)
+
+                       (A.7)->(4.9) [unlabelled, after Gtrans1]
+
+A2.5    PASS  0.00s    a01 = b10 = 0 = b01, a10 != 0: (A.7) after the exchange (A.1), q1 = b02/(2|a10|)
+
+                       (A.7)+(A.1) [swap]; the case b01 = 0 != a10 after (4.10)
+
+A2.6    PASS  0.00s    q1 is reproduced on the normal form (invariance under repeated M)
+
+                       (4.10) applied to (4.9) [Gq1, G1]
+
+A2.7    PASS  0.00s    q1 in terms of the catastrophe functions: q1 = -1/2 a01 T B_{2,2}
+
+                       (4.11) [q1andB], second equality; B from (6.2) [Bcorank1]
+
+A2.8    PASS  0.00s    q1 in terms of the catastrophe functions: q1 = a01^2 T B_{2,1}/(2 b01), and B_{2,1} = -chi B_{2,2}
+
+                       (4.11) [q1andB], first equality; B from (6.2) [Bcorank1]
+
+A3.1    PASS  474.89s  stage (A.8) gives the Jacobian [[0,1],[-delta,0]]
+
+                       (A.8) [Otrans1]
+
+A3.2    PASS  0.00s    stage (A.9) removes every quadratic term
+
+                       (A.9) [Otrans2]
+
+A3.3    PASS  0.01s    stage (A.10) gives (y + l1 x^3, -x) with l1 equal to (4.20)
+
+                       (A.8)-(A.10)->(4.14), l1 from (4.20) [Otrans3->O3, lyapab]
+
+A3.4    PASS  0.00s    the derivative form (A.11)-(A.12) of l1 equals (4.20)
+
+                       (A.11)-(A.12) [lyap] vs (4.20) [lyapab]
+
+A3.5    PASS  0.48s    l1 is reproduced on the normal form (invariance under repeated M)
+
+                       (4.20) applied to (4.14)
+
+A4.1    PASS  0.00s    nilpotent 2-jet (y, m1 x^2 + n1 xy) from a general f with tr = det = 0 != Df
+
+                       (A.13)->(4.23), m1 n1 from (A.14) [N1trans->Nr2]
+
+A4.2    PASS  0.00s    second form of m1 in (A.14): m1 = 1/2 a01 Q(eta, eta), with Q from (4.10)
+
+                       (A.14), (4.10) [Gq1]
+
+A4.3    PASS  0.00s    a01 = 0 (Df = [[0,0],[b10,0]]): (A.13) after the exchange (A.1)
+
+                       (A.13)+(A.1) [N1trans, swap]
+
+A4.4    PASS  0.00s    m1, n1 are reproduced on the normal form
+
+                       (A.14) applied to (4.23)
+
+A5.1    PASS  0.01s    2-jet of Mf in terms of W_i, for arbitrary lam, rho, c10, d01, psi0
+
+                       (A.15)->(A.16) [Ztrans->ZWfull]; det DPhi(0), det V
+
+A5.2    PASS  0.02s    (A.17) solves W1 = W5 = 0 for a general f; W1 - W5 = h(rho)(1 - lam rho)
+
+                       (A.17) [Wdg], (4.35) [Wdgroots]
+
+A5.3    PASS  0.01s    generic umbilic (xy + y^2/2, L1 x^2/2 + L2 y^2/2), end to end
+
+                       (A.15),(A.17),(A.18)->(4.31), L1 L2 from (4.33) [Zcoeffs01->Z1generic, L1L2W]
+
+A5.4    PASS  0.02s    K1-hilltop (K1 xy, x^2/2 +- y^2/2) when W3 = 0 != W2, all sign cases
+
+                       (A.19)->(4.32), K1 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]
+
+A5.5    PASS  0.02s    K2-hilltop (K2 y^2/2, x^2/2 +- y^2/2) when W2 = 0 != W3, all sign cases
+
+                       (A.19)->(4.32), K2 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]
+
+A5.6    PASS  0.00s    lam rho = 1 exactly when the zero-divergence line is invariant under j^2 f
+
+                       Prop 4.10, Sec. 4.6, A.5 [thm:Z]: j^2[f.grad(div f)] on Xi vanishes iff lam rho = 1
+
+A5.7    PASS  0.14s    K3-hilltop (x^2/2 + K3 y^2/2, -xy + y^2/2) when lam rho = 1
+
+                       (A.21),(A.22)->(4.36), K3 from (A.23) [divlambda, Zcoeffsbad->Z1bad, K3W]
+
+A5.8    PASS  0.01s    divergence-free 2-jets: W1-W5 = W2-W6 = 0, L2 = -1, L1 = Y3^2/Y2^3, L1 - 4 = -det S Y1^2/Y2^3, disc Y2 = -det S, W3 ~ (1 - lam rho) Y3
+
+                       A.5, divergence-free paragraph; (4.30) [ZS]
+
+A5.9    PASS  0.03s    det S: value -L1(K2^2 L1 + 4 K1^2 L2) on (4.29); transforms by psi0^4/(det A)^2 under any linear M (so its sign is invariant)
+
+                       (4.30) [ZS], (4.29) [Z1]
+
+A5.10   PASS  0.00s    coupled saddle-node example of Sec. 8: Phi from (A.24) and L1, L2
+
+                       (A.24) and the L1, L2 that follow it
+
+A5.11   PASS  0.00s    L1, L2, K1, K2, K3 are reproduced on their own normal forms (K3 with lam' = 0, as noted after (A.21))
+
+                       (4.33), (A.20), (A.23) applied to (4.31), (4.32), (4.36)
+
+A6.1    PASS  0.00s    the exchange (A.1) is valid in general: if (Phi', psi') normalises f' = S f(S u), then (Phi' o S, psi' o S) normalises f
+
+                       (A.1) [swap]
+
+M1      PASS  0.01s    G0: under any M, T -> psi0 T and D -> psi0^2 D, so delta = D/T^2 and sign T are invariant
+
+                       (4.1) [trans] with general M; (4.7) [G0jet]
+
+M2      PASS  0.26s    fold: under any M, q1 -> psi0^5 p (p +- q)^2/(det DPhi(0))^2 q1, so the sign of q1 is NOT invariant
+
+                       (4.10) [Gq1] with general M; e.g. Phi = -id maps (y + q x^2, +-y) to (y - q x^2, +-y)
+
+M3      PASS  0.00s    G_r and O_r: the residual scaling Phi = k id gives q_r -> q_r/k^r and l_r -> l_r/k^(2r), so sign q_r is invariant only for even r, and sign l_r always
+
+                       (4.9) [G1], (4.14) [O3] and their higher-r forms
+
+M4      PASS  0.17s    nilpotent: under any M, m1 -> psi0^2 m1/p and n1 -> psi0 n1/p, so only sign(m1 n1) is invariant
+
+                       (A.14) with general M; (4.23) [Nr2]
+
+M5      PASS  339.40s  Hopf: under any M (cubic Phi, quadratic psi), l1 -> l1/(p^2 + q^2), so the sign of l1 is invariant
+
+                       (4.20) [lyapab] with general M; (4.14) [O3]
+
+M6      PASS  0.05s    umbilic: under any M, L1 and L2 are unchanged (true moduli)
+
+                       (4.33) [L1L2W] with general M; (4.31) [Z1generic]
+
+M7      PASS  0.26s    hilltops: under any M, K1 and K3 are unchanged and K2 -> sign(s det DPhi(0)) K2, so only |K2| is invariant; e.g. Phi = (-x, y) maps K2 -> -K2
+
+                       (A.20) [K1K2W], (A.21) [divlambda], (A.23) [K3W] with general M; (4.32) [Z1hilltops], (4.36) [Z1bad]
+
+
+42 passed, 0 failed (815.9 s)

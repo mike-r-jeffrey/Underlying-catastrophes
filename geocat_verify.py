@@ -10,7 +10,7 @@ Computer verification of the normal-form transformations in Appendix A of
 
 What is verified
 ----------------
-Every check starts from a general planar vector field written as in (4.2),
+Every check starts from a general planar vector field written as in (3.2),
 
     f(x,y) = ( a10 x + a01 y + a20 x^2/2 + a11 xy + a02 y^2/2 + ... ,
                b10 x + b01 y + b20 x^2/2 + b11 xy + b02 y^2/2 + ... ),
@@ -19,7 +19,7 @@ with a_ij, b_ij independent symbols (a_ij is the (i,j)-th partial derivative of 
 component at 0), restricted only by the conditions that define the branch in question (for
 example tr Df(0,0) = 0 in the O branch).  It then takes the coordinate change Phi and time
 rescaling psi printed in the appendix and confirms, in exact rational-function arithmetic,
-that the transformation law (4.1),
+that the transformation law (3.1),
 
     f~(Phi(u)) = psi(u) DPhi(u) f(u),
 
@@ -48,23 +48,23 @@ gives the equations it tests, with their LaTeX labels in brackets.  The function
 or False (FAIL).  Check A2.1 is annotated line by line; in outline, a transformation check reads
 
     J = Jets(names)                  the free symbols: every coefficient not fixed by the branch
-    f = J.field(m, {...})            the general field (4.2) to order m; the dict imposes the branch
+    f = J.field(m, {...})            the general field (3.2) to order m; the dict imposes the branch
                                      conditions (in A2.1, a10 = eta a01 and b10 = eta b01: det Df = 0)
     Phi, psi = ...                   the coordinate change and time rescaling, typed in from the appendix
     g = [...]                        the normal form claimed, with its coefficient from the paper's formula
     is_zero(J.law_residual(g, f, Phi, psi, m))
                                      the m-jet of g(Phi(u)) - psi(u) DPhi(u) f(u) is identically zero,
-                                     i.e. the law (4.1) holds and M takes f to g up to order m
+                                     i.e. the law (3.1) holds and M takes f to g up to order m
     for s in (1, -1): ...            an absolute value |X| is handled by checking |X| = s X for both s
 
 Comparisons are made with same(a, b) (for a == b), nonzero(a) and is_zero(R).  When one fails it
 records the line of the check, the loop case (e.g. s = -1) and what did not cancel (the difference
 a - b, factored where that is cheap, or the lowest-order terms of the residual), and the runner
-prints this under the FAIL.  For example, the first equality of (4.11) once read
+prints this under the FAIL.  For example, the first equality of (3.11) once read
 q1 = 1/2 a01^2 T B_{2,1}, without its factor 1/b01, and check A2.8 then reported
 
     A2.8    FAIL    0.42s  q1 in terms of the catastrophe functions: ...
-                           (4.11) [q1andB], first equality
+                           (3.11) [q1andB], first equality
                            failed at line ...:  return same(q1_formula(P), HALF * a01**2 * T * B21)
                              lhs - rhs = a01**2*(b01 - 1)*(a01*eta + b01)*(...)/2
 
@@ -153,7 +153,7 @@ class Jets:
         """p(y, x)."""
         return self.R.from_dict({(j, i): c for (i, j), c in p.terms()}) if p else p
 
-    # --- the transformation law (4.1) ----------------------------------------------------
+    # --- the transformation law (3.1) ----------------------------------------------------
     def law_residual(self, g, f, Phi, psi, m):
         """m-jet of  g(Phi(u)) - psi(u) DPhi(u) f(u),  which vanishes iff  M f = g  up to the m-jet."""
         J = self.jacobian(Phi)
@@ -182,7 +182,7 @@ class Jets:
         U = self.inverse(Phi, m)
         return [self.compose(G[k], U, m) for k in (0, 1)]
 
-    # --- fields written as in (4.2) ------------------------------------------------------
+    # --- fields written as in (3.2) ------------------------------------------------------
     def field(self, m, values=None, A='a', B='b', start=1):
         """f = sum a_ij x^i y^j/(i! j!) etc. for start <= i+j <= m.  `values` fixes some
         coefficients (e.g. {'b01': -a10}); all others are the symbols a_ij, b_ij."""
@@ -198,7 +198,7 @@ class Jets:
         return f
 
     def coeffs(self, F):
-        """Coefficients of a jet in the convention of (4.2): a_ij = (i! j!) [x^i y^j] F_1."""
+        """Coefficients of a jet in the convention of (3.2): a_ij = (i! j!) [x^i y^j] F_1."""
         out = {}
         for k, L in enumerate('ab'):
             for (i, j), c in F[k].terms():
@@ -320,12 +320,12 @@ def show(J, F):
 #      J = Jets('a10 a01 a20 b02'.split())             # every free symbol, by name
 #      x, y = J.x, J.y
 #      a10, a01, a20, b02 = J.syms('a10 a01 a20 b02')
-#      f = J.field(2, {'b01': -a10})                   # (4.2) to order 2; the dict imposes the branch
+#      f = J.field(2, {'b01': -a10})                   # (3.2) to order 2; the dict imposes the branch
 #                                                      # conditions, every other a_ij, b_ij is a symbol
 #      Phi = [x + ..., a10 * x + a01 * y + ...]        # the paper's coordinate change
 #      psi = J.one + ... * x                           # its time rescaling (J.one if there is none)
 #      g = [y + ..., ...]                              # the normal form it claims
-#      ok = is_zero(J.law_residual(g, f, Phi, psi, 2))   # the law (4.1), up to the 2-jet
+#      ok = is_zero(J.law_residual(g, f, Phi, psi, 2))   # the law (3.1), up to the 2-jet
 #      ok &= same(my_formula(...), expected)           # any further identity
 #      return ok
 #
@@ -335,7 +335,7 @@ def show(J, F):
 #  vanishes identically; leave that symbol out instead (as A2.2 does).  Compare with same(), nonzero()
 #  and is_zero() rather than == and != so that a FAIL explains itself.  When the normal form is not
 #  known in advance, J.apply(f, Phi, psi, m) computes M f itself, and J.coeffs(F) reads off its
-#  a_ij, b_ij in the convention of (4.2) (see the M checks).
+#  a_ij, b_ij in the convention of (3.2) (see the M checks).
 
 CHECKS = []
 
@@ -362,7 +362,7 @@ class Out:
 # =============================================================================================
 
 @check('A1.1', 'G-branch 1-jet from a general f',
-       '(A.2)->(4.5) [G0trans->Gjet]; det DPhi(0) = (A.3) [G0transcon]')
+       '(A.2)->(3.5) [G0trans->Gjet]; det DPhi(0) = (A.3) [G0transcon]')
 def _():
     J = Jets('a10 a01 b10 b01 c10 c01'.split())
     x, y = J.x, J.y
@@ -377,7 +377,7 @@ def _():
 
 
 @check('A1.2', 'rescaling (x,y,t)->(x/|T|,y,t/|T|) gives the G0 1-jet, both signs of T',
-       '(4.5)->(4.7) [Gjet->G0jet], delta = D/T^2')
+       '(3.5)->(3.7) [Gjet->G0jet], delta = D/T^2')
 def _():
     J = Jets('T D'.split())
     x, y = J.x, J.y
@@ -390,7 +390,7 @@ def _():
 
 
 @check('A1.3', 'I+ : Df = alpha*Id, time rescaling psi = 1/|alpha| gives +-(x,y)',
-       '(4.8) [Ijet], proof of Prop 4.6')
+       '(3.8) [Ijet], proof of Prop 3.6')
 def _():
     J = Jets(['al'])
     x, y = J.x, J.y
@@ -402,7 +402,7 @@ def _():
 
 
 @check('A1.4', 'I- : (A.4) gives (y, x) when tr Df = 0, [Df]^2 = alpha^2 Id, a01 != 0',
-       '(A.4)->(4.8) [Itrans->Ijet]; det DPhi(0) = |alpha| a01')
+       '(A.4)->(3.8) [Itrans->Ijet]; det DPhi(0) = |alpha| a01')
 def _():
     J = Jets('a10 a01 al'.split())        # al = |alpha| > 0, with alpha^2 = a10^2 + a01 b10
     x, y = J.x, J.y
@@ -432,7 +432,7 @@ def _():
 
 
 @check('A1.6', 'I- with a01 = b10 = 0, alpha = a10 = -b01: (A.5) gives (y, x), both signs of alpha',
-       '(A.5)->(4.8) [Itrans00->Ijet]')
+       '(A.5)->(3.8) [Itrans00->Ijet]')
 def _():
     J = Jets(['p'])                          # |alpha| = p > 0
     x, y = J.x, J.y
@@ -449,10 +449,10 @@ def _():
 #  A.2  G 2-jet (fold)
 # =============================================================================================
 #
-#  (4.10):  q1 = -1/2 a01^3 T Q(-chi, eta),  chi = b01/a01,  eta = a10/a01,  T = a10 + b01,
+#  (3.10):  q1 = -1/2 a01^3 T Q(-chi, eta),  chi = b01/a01,  eta = a10/a01,  T = a10 + b01,
 #           Q(u, v) = (a20 u + b20) - (eta + v)(a11 u + b11) - (eta^2 chi/u)(a02 u + b02).
 #  Q is only ever evaluated at u = eta or u = -chi, where eta^2 chi/u equals eta chi or -eta^2
-#  (the note after (4.10)).  In code this cancellation MUST be done, by expanding in the a_ij, b_ij,
+#  (the note after (3.10)).  In code this cancellation MUST be done, by expanding in the a_ij, b_ij,
 #  before any values are substituted: evaluated literally, eta^2 chi/u is 0/0 at u = eta when
 #  a10 = 0, and at u = -chi when b01 = 0, and both are legitimate G-cases.  Q_paper below is the
 #  literal definition, kept only so that check A2.1 can confirm it agrees with the expanded forms;
@@ -479,13 +479,13 @@ def Q_at_mchi(P):
 
 
 def q1_formula(P):
-    """(4.10): q1 = -1/2 a01^3 T Q(-chi, eta)."""
+    """(3.10): q1 = -1/2 a01^3 T Q(-chi, eta)."""
     a01, b01, eta = P[:3]
     return -HALF * a01**3 * (eta * a01 + b01) * Q_at_mchi(P)
 
 
 def gtrans1(J, P, s):
-    """(A.6), with Q(u,v), chi, eta from (4.10); |T| = s T."""
+    """(A.6), with Q(u,v), chi, eta from (3.10); |T| = s T."""
     a01, b01, eta, a20, a11, a02, b20, b11, b02 = P
     x, y = J.x, J.y
     T = eta * a01 + b01
@@ -504,7 +504,7 @@ G_NAMES = 'a01 b01 eta a20 a11 a02 b20 b11 b02'.split()
 
 
 @check('A2.1', 'fold 2-jet (y + q1 x^2, +-y) from a general f with det Df = 0 != tr Df, a01 != 0',
-       '(A.6)->(4.9) with q1 from (4.10) [Gtrans1->G1, Gq1]')
+       '(A.6)->(3.9) with q1 from (3.10) [Gtrans1->G1, Gq1]')
 def _():
     # This check is annotated line by line, as a guide to reading the others.
     #
@@ -516,31 +516,31 @@ def _():
     x, y = J.x, J.y
     P = tuple(J.syms(' '.join(G_NAMES)))              # (a01, b01, eta, a20, a11, a02, b20, b11, b02)
     a01, b01, eta = P[:3]
-    chi = b01 / a01                                   # chi and eta as defined with (4.10)
-    # (2) Q(u, v) of (4.10), typed in literally, agrees with the expanded forms the code uses.
+    chi = b01 / a01                                   # chi and eta as defined with (3.10)
+    # (2) Q(u, v) of (3.10), typed in literally, agrees with the expanded forms the code uses.
     ok = same(Q_paper(P, -chi, eta), Q_at_mchi(P))
     ok &= same(Q_paper(P, eta, -chi), Q_at_eta(P, -chi))
     ok &= same(Q_paper(P, eta, eta), Q_at_eta(P, eta))
     ok &= same(q1_formula(P), -HALF * a01**3 * (eta * a01 + b01) * Q_paper(P, -chi, eta))
-    # (3) The general field (4.2) to second order, with the branch condition imposed: the dict fixes
+    # (3) The general field (3.2) to second order, with the branch condition imposed: the dict fixes
     #     a10 and b10, and every other a_ij, b_ij is the symbol of that name.
     f = J.field(2, {'a10': eta * a01, 'b10': eta * b01})
-    # (4) The coefficient the paper claims, from its own formula (4.10).
+    # (4) The coefficient the paper claims, from its own formula (3.10).
     q1 = q1_formula(P)
     # (5) |T| appears in (A.6), so both signs of T = tr Df(0,0) = eta a01 + b01 are checked: |T| = s T.
     for s in (1, -1):
         Phi, psi = gtrans1(J, P, s)                   # (A.6), typed in from the appendix
-        g = [y + q1 * x**2, s * y]                    # the normal form (4.9); its +-y is sign(T) y
+        g = [y + q1 * x**2, s * y]                    # the normal form (3.9); its +-y is sign(T) y
         # (6) The proof: the 2-jet of g(Phi(u)) - psi(u) DPhi(u) f(u) vanishes identically, so the
-        #     law (4.1) holds and M = (Phi, psi) takes f to g up to second order.  Were it not so,
+        #     law (3.1) holds and M = (Phi, psi) takes f to g up to second order.  Were it not so,
         #     the runner would print the terms of this residual that survive.
         ok &= is_zero(J.law_residual(g, f, Phi, psi, 2))
     Out.info('q1 =', q1.as_expr())                     # printed with -v
     return ok
 
 
-@check('A2.2', '(A.6) and (4.10) also hold when b01 = 0 or a10 = 0, with eta^2 chi/u expanded as noted after (4.10)',
-       '(A.6)->(4.9), (4.10) and the note after it [Gtrans1, Gq1]')
+@check('A2.2', '(A.6) and (3.10) also hold when b01 = 0 or a10 = 0, with eta^2 chi/u expanded as noted after (3.10)',
+       '(A.6)->(3.9), (3.10) and the note after it [Gtrans1, Gq1]')
 def _():
     # Df = [[a10, a01], [0, 0]] (b01 = 0) and [[0, a01], [0, b01]] (a10 = 0).  Q_at_eta and Q_at_mchi
     # are the expanded forms, so substituting the zero is safe; Q_paper would divide by zero here.
@@ -561,7 +561,7 @@ def _():
 
 
 @check('A2.3', 'a01 = 0 != b10: (A.6) after the exchange (A.1), both sub-cases',
-       '(A.6)+(A.1) [Gtrans1, swap]; the swap a_ij <-> b_ji after (4.10)')
+       '(A.6)+(A.1) [Gtrans1, swap]; the swap a_ij <-> b_ji after (3.10)')
 def _():
     names = 'a10 b10 b01 a20 a11 a02 b20 b11 b02'.split()
     ok = True
@@ -595,8 +595,8 @@ def a7(J, b01, a20, a11, a02, b20, b11, b02, s):
     return Phi, psi, a20 / (2 * ab)
 
 
-@check('A2.4', 'a01 = b10 = 0, b01 != 0: (A.7) gives (4.9) with q1 = a20/(2|b01|)',
-       '(A.7)->(4.9) [unlabelled, after Gtrans1]')
+@check('A2.4', 'a01 = b10 = 0, b01 != 0: (A.7) gives (3.9) with q1 = a20/(2|b01|)',
+       '(A.7)->(3.9) [unlabelled, after Gtrans1]')
 def _():
     names = 'b01 a20 a11 a02 b20 b11 b02'.split()
     J = Jets(names)
@@ -613,7 +613,7 @@ def _():
 
 
 @check('A2.5', 'a01 = b10 = 0 = b01, a10 != 0: (A.7) after the exchange (A.1), q1 = b02/(2|a10|)',
-       '(A.7)+(A.1) [swap]; the case b01 = 0 != a10 after (4.10)')
+       '(A.7)+(A.1) [swap]; the case b01 = 0 != a10 after (3.10)')
 def _():
     names = 'a10 a20 a11 a02 b20 b11 b02'.split()
     J = Jets(names)
@@ -631,7 +631,7 @@ def _():
 
 
 @check('A2.6', 'q1 is reproduced on the normal form (invariance under repeated M)',
-       '(4.10) applied to (4.9) [Gq1, G1]')
+       '(3.10) applied to (3.9) [Gq1, G1]')
 def _():
     J = Jets(['q'])
     x, y = J.x, J.y
@@ -646,7 +646,7 @@ def _():
 
 
 def B2(J, f):
-    """B_{2,1} and B_{2,2} of (6.2) at the origin."""
+    """B_{2,1} and B_{2,2} of (5.2) at the origin."""
     x, y = J.x, J.y
     fx = [F.diff(x) for F in f]
     fy = [F.diff(y) for F in f]
@@ -658,7 +658,7 @@ def B2(J, f):
 
 
 @check('A2.7', 'q1 in terms of the catastrophe functions: q1 = -1/2 a01 T B_{2,2}',
-       '(4.11) [q1andB], second equality; B from (6.2) [Bcorank1]')
+       '(3.11) [q1andB], second equality; B from (5.2) [Bcorank1]')
 def _():
     J = Jets(G_NAMES)
     P = tuple(J.syms(' '.join(G_NAMES)))
@@ -669,7 +669,7 @@ def _():
 
 
 @check('A2.8', 'q1 in terms of the catastrophe functions: q1 = a01^2 T B_{2,1}/(2 b01), and B_{2,1} = -chi B_{2,2}',
-       '(4.11) [q1andB], first equality; B from (6.2) [Bcorank1]')
+       '(3.11) [q1andB], first equality; B from (5.2) [Bcorank1]')
 def _():
     J = Jets(G_NAMES)
     P = tuple(J.syms(' '.join(G_NAMES)))
@@ -677,7 +677,7 @@ def _():
     T = eta * a01 + b01
     f = J.field(2, {'a10': eta * a01, 'b10': eta * b01})
     B21, B22 = B2(J, f)
-    ok = same(q1_formula(P), a01**2 * T * B21 / (2 * b01))   # (4.11), first equality (needs b01 != 0)
+    ok = same(q1_formula(P), a01**2 * T * B21 / (2 * b01))   # (3.11), first equality (needs b01 != 0)
     ok &= same(B21, -(b01 / a01) * B22)                        # so it agrees with the second (check A2.7)
     return ok
 
@@ -687,7 +687,7 @@ def _():
 # =============================================================================================
 
 def lyapunov_l1(a, d, r):
-    """(4.20): l1 = (Q3 - Q2/delta)/(6 a01 sqrt(delta)), with sqrt(delta) = r."""
+    """(3.20): l1 = (Q3 - Q2/delta)/(6 a01 sqrt(delta)), with sqrt(delta) = r."""
     a10, a01, b10, b01 = a('a10'), a('a01'), a('b10'), a('b01')
     Q3 = a01 * (a('a30') + a('b21')) - b10 * (a('a12') + a('b03')) + 2 * b01 * (a('a21') + a('b12'))
     alpha, beta = (a10, a01), (b10, b01)
@@ -757,8 +757,8 @@ def _():
     return all([same(B(n), 0) for n in 'a20 a11 a02 b20 b11 b02'.split()])
 
 
-@check('A3.3', 'stage (A.10) gives (y + l1 x^3, -x) with l1 equal to (4.20)',
-       '(A.8)-(A.10)->(4.14), l1 from (4.20) [Otrans3->O3, lyapab]')
+@check('A3.3', 'stage (A.10) gives (y + l1 x^3, -x) with l1 equal to (3.20)',
+       '(A.8)-(A.10)->(3.14), l1 from (3.20) [Otrans3->O3, lyapab]')
 def _():
     C = o_chain()
     J, f3, l1 = C['J'], C['f3'], C['l1']
@@ -767,7 +767,7 @@ def _():
     return same(f3, [y + l1 * x**3, -x])
 
 
-@check('A3.4', 'the derivative form (A.11)-(A.12) of l1 equals (4.20)', '(A.11)-(A.12) [lyap] vs (4.20) [lyapab]')
+@check('A3.4', 'the derivative form (A.11)-(A.12) of l1 equals (3.20)', '(A.11)-(A.12) [lyap] vs (3.20) [lyapab]')
 def _():
     names = 'Fx Fy Gx Gy Fxx Fxy Fyy Gxx Gxy Gyy Fxxx Fxxy Fxyy Fyyy Gxxx Gxxy Gxyy Gyyy r'.split()
     J = Jets(names)
@@ -794,7 +794,7 @@ def _():
     return same(l_A11, lyapunov_l1(lambda n: tr[n], d, r))
 
 
-@check('A3.5', 'l1 is reproduced on the normal form (invariance under repeated M)', '(4.20) applied to (4.14)')
+@check('A3.5', 'l1 is reproduced on the normal form (invariance under repeated M)', '(3.20) applied to (3.14)')
 def _():
     J = Jets(['l'])
     x, y = J.x, J.y
@@ -815,7 +815,7 @@ def m1n1(a):
 
 
 @check('A4.1', 'nilpotent 2-jet (y, m1 x^2 + n1 xy) from a general f with tr = det = 0 != Df',
-       '(A.13)->(4.23), m1 n1 from (A.14) [N1trans->Nr2]')
+       '(A.13)->(3.23), m1 n1 from (A.14) [N1trans->Nr2]')
 def _():
     names = 'a10 a01 a20 a11 a02 b20 b11 b02'.split()
     J = Jets(names)
@@ -831,8 +831,8 @@ def _():
     return is_zero(J.law_residual([y, m1 * x**2 + n1 * x * y], f, Phi, J.one, 2))
 
 
-@check('A4.2', 'second form of m1 in (A.14): m1 = 1/2 a01 Q(eta, eta), with Q from (4.10)',
-       '(A.14), (4.10) [Gq1]')
+@check('A4.2', 'second form of m1 in (A.14): m1 = 1/2 a01 Q(eta, eta), with Q from (3.10)',
+       '(A.14), (3.10) [Gq1]')
 def _():
     names = 'a10 a01 a20 a11 a02 b20 b11 b02'.split()
     J = Jets(names)
@@ -841,7 +841,7 @@ def _():
     a = lambda n: vals[n] if n in vals else J[n]
     P = (a01, a('b01'), a10 / a01, a20, a11, a02, b20, b11, b02)
     ok = same(m1n1(a)[0], HALF * a01 * Q_at_eta(P, a10 / a01))
-    ok &= same(Q_paper(P, a10 / a01, a10 / a01), Q_at_eta(P, a10 / a01))   # literal (4.10) form, a10 != 0
+    ok &= same(Q_paper(P, a10 / a01, a10 / a01), Q_at_eta(P, a10 / a01))   # literal (3.10) form, a10 != 0
     # also with a10 = 0, where the literal form would read 0/0
     J0 = Jets([n for n in names if n != 'a10'])
     a01, a20, a11, a02, b20, b11, b02 = J0.syms('a01 a20 a11 a02 b20 b11 b02')
@@ -873,7 +873,7 @@ def _():
     return is_zero(J.law_residual([y, m1 * x**2 + n1 * x * y], f, Phi, J.one, 2))
 
 
-@check('A4.4', 'm1, n1 are reproduced on the normal form', '(A.14) applied to (4.23)')
+@check('A4.4', 'm1, n1 are reproduced on the normal form', '(A.14) applied to (3.23)')
 def _():
     J = Jets('m n'.split())
     x, y = J.x, J.y
@@ -886,7 +886,7 @@ def _():
 # =============================================================================================
 
 def W_of(lam, rho, a, b):
-    """(4.34): W = [[I, lam I], [rho I, I]] diag(V, V) (a, b)."""
+    """(3.34): W = [[I, lam I], [rho I, I]] diag(V, V) (a, b)."""
     V = [[1, -2 * rho, rho**2], [lam, -1 - lam * rho, rho], [lam**2, -2 * lam, 1]]
     Va = [sum(V[i][k] * a[k] for k in range(3)) for i in range(3)]
     Vb = [sum(V[i][k] * b[k] for k in range(3)) for i in range(3)]
@@ -903,7 +903,7 @@ def lam_rho(a, b):
 
 
 def coeffs_from_W(K, lam, rho, W):
-    """Invert (4.34): the quadratic coefficients (a, b) of the field with given lam, rho, W."""
+    """Invert (3.34): the quadratic coefficients (a, b) of the field with given lam, rho, W."""
     # [[I, lam I],[rho I, I]]^{-1} = [[I, -lam I],[-rho I, I]]/(1 - lam rho)
     u = [(W[i] - lam * W[i + 3]) / (1 - lam * rho) for i in range(3)]
     v = [(W[i + 3] - rho * W[i]) / (1 - lam * rho) for i in range(3)]
@@ -950,7 +950,7 @@ def _():
 
 
 @check('A5.2', '(A.17) solves W1 = W5 = 0 for a general f; W1 - W5 = h(rho)(1 - lam rho)',
-       '(A.17) [Wdg], (4.35) [Wdgroots]')
+       '(A.17) [Wdg], (3.35) [Wdgroots]')
 def _():
     names = 'a20 a11 a02 b20 b11 b02 lam rho'.split()
     J = Jets(names)
@@ -965,7 +965,7 @@ def _():
 
 
 def z_generic_family(extra=()):
-    """A field parametrised by (lam, rho, W2, W3, W4, W6) with W1 = W5 = 0: by (4.34) and (A.17)
+    """A field parametrised by (lam, rho, W2, W3, W4, W6) with W1 = W5 = 0: by (3.34) and (A.17)
     this is every quadratic field with lam rho != 1 and h(rho) = 0."""
     names = 'lam rho W2 W3 W4 W6 psi0'.split() + list(extra)
     J = Jets(names)
@@ -974,7 +974,7 @@ def z_generic_family(extra=()):
 
 
 @check('A5.3', 'generic umbilic (xy + y^2/2, L1 x^2/2 + L2 y^2/2), end to end',
-       '(A.15),(A.17),(A.18)->(4.31), L1 L2 from (4.33) [Zcoeffs01->Z1generic, L1L2W]')
+       '(A.15),(A.17),(A.18)->(3.31), L1 L2 from (3.33) [Zcoeffs01->Z1generic, L1L2W]')
 def _():
     J, lam, rho = z_generic_family()
     x, y = J.x, J.y
@@ -986,14 +986,14 @@ def _():
     f = z_field(J, a, b)
     k = psi0 / (1 - lam * rho)**2
     c10, d01 = k * W2**2 / W3, -k * W2                   # (A.18)
-    L1, L2 = -W4 * W3**2 / W2**3, -W6 / W2               # (4.33)
+    L1, L2 = -W4 * W3**2 / W2**3, -W6 / W2               # (3.33)
     g = [x * y + HALF * y**2, HALF * L1 * x**2 + HALF * L2 * y**2]
     ok &= is_zero(J.law_residual(g, f, z_Phi(J, lam, rho, c10, d01), psi0, 2))
     return ok
 
 
 @check('A5.4', 'K1-hilltop (K1 xy, x^2/2 +- y^2/2) when W3 = 0 != W2, all sign cases',
-       '(A.19)->(4.32), K1 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]')
+       '(A.19)->(3.32), K1 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]')
 def _():
     J, lam, rho = z_generic_family(['p', 'q'])          # |W4| = p^2, |W6| = q^2
     x, y = J.x, J.y
@@ -1014,7 +1014,7 @@ def _():
 
 
 @check('A5.5', 'K2-hilltop (K2 y^2/2, x^2/2 +- y^2/2) when W2 = 0 != W3, all sign cases',
-       '(A.19)->(4.32), K2 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]')
+       '(A.19)->(3.32), K2 from (A.20) [Zcoeffshill1->Z1hilltops, K1K2W]')
 def _():
     J, lam, rho = z_generic_family(['p', 'q'])
     x, y = J.x, J.y
@@ -1035,7 +1035,7 @@ def _():
 
 
 @check('A5.6', 'lam rho = 1 exactly when the zero-divergence line is invariant under j^2 f',
-       'Prop 4.10, Sec. 4.6, A.5 [thm:Z]: j^2[f.grad(div f)] on Xi vanishes iff lam rho = 1')
+       'Prop 3.10, Sec. 3.6, A.5 [thm:Z]: j^2[f.grad(div f)] on Xi vanishes iff lam rho = 1')
 def _():
     names = 'a20 a11 a02 b20 b11 b02 t'.split()
     J = Jets(names)
@@ -1054,7 +1054,7 @@ def _():
 
 
 @check('A5.7', 'K3-hilltop (x^2/2 + K3 y^2/2, -xy + y^2/2) when lam rho = 1',
-       '(A.21),(A.22)->(4.36), K3 from (A.23) [divlambda, Zcoeffsbad->Z1bad, K3W]')
+       '(A.21),(A.22)->(3.36), K3 from (A.23) [divlambda, Zcoeffsbad->Z1bad, K3W]')
 def _():
     names = 'rho a20 a11 a02 b02 psi0'.split()
     J = Jets(names)
@@ -1079,7 +1079,7 @@ def _():
 
 @check('A5.8', 'divergence-free 2-jets: W1-W5 = W2-W6 = 0, L2 = -1, L1 = Y3^2/Y2^3, '
                'L1 - 4 = -det S Y1^2/Y2^3, disc Y2 = -det S, W3 ~ (1 - lam rho) Y3',
-       'A.5, divergence-free paragraph; (4.30) [ZS]')
+       'A.5, divergence-free paragraph; (3.30) [ZS]')
 def _():
     names = 'a20 a02 b20 b02 rho lam'.split()
     J = Jets(names)
@@ -1098,12 +1098,12 @@ def _():
           + (6 * b02**2 * b20 - 3 * a02 * a20 * b20 - 3 * a20**2 * b02) * rho
           + (3 * a20 * b02 * b20 - a02 * b20**2 - 2 * a20**3))
     Delta = b20 - 2 * b11 * rho + b02 * rho**2
-    # factorised forms of the W's along the family; L1 and L2 then follow from (4.33):
+    # factorised forms of the W's along the family; L1 and L2 then follow from (3.33):
     #   L2 = -W6/W2 = -1,  L1 = -W4 W3^2/W2^3 = Y3^2/Y2^3
     ok &= same(W4, Y1) & same(W2, -Y1 * Y2 / Delta**2) & same(W3, -Y1 * Y3 / Delta**3) & same(W6, W2)
     ok &= same(1 - lam * rho, Y1 / Delta)                 # so W3 is proportional to (1 - lam rho) Y3
     ok &= same(-W6 / W2, -1)
-    # with these forms, (4.33) gives L1 = Y3^2/Y2^3 (a one-line identity, checked in its own variables)
+    # with these forms, (3.33) gives L1 = Y3^2/Y2^3 (a one-line identity, checked in its own variables)
     Js = Jets('Y1 Y2 Y3 D'.split())
     y1, y2, y3, dd = Js.syms('Y1 Y2 Y3 D')
     w2, w3, w4 = -y1 * y2 / dd**2, -y1 * y3 / dd**3, y1
@@ -1114,9 +1114,9 @@ def _():
     return ok
 
 
-@check('A5.9', 'det S: value -L1(K2^2 L1 + 4 K1^2 L2) on (4.29); transforms by psi0^4/(det A)^2 '
+@check('A5.9', 'det S: value -L1(K2^2 L1 + 4 K1^2 L2) on (3.29); transforms by psi0^4/(det A)^2 '
                'under any linear M (so its sign is invariant)',
-       '(4.30) [ZS], (4.29) [Z1]')
+       '(3.30) [ZS], (3.29) [Z1]')
 def _():
     def detS(c):
         a20, a11, a02, b20, b11, b02 = [c(n) for n in 'a20 a11 a02 b20 b11 b02'.split()]
@@ -1136,7 +1136,7 @@ def _():
     return ok
 
 
-@check('A5.10', 'coupled saddle-node example of Sec. 8: Phi from (A.24) and L1, L2',
+@check('A5.10', 'coupled saddle-node example of Sec. 7: Phi from (A.24) and L1, L2',
        '(A.24) and the L1, L2 that follow it')
 def _():
     J = Jets('e1 e2'.split())
@@ -1157,7 +1157,7 @@ def _():
 
 
 @check('A5.11', 'L1, L2, K1, K2, K3 are reproduced on their own normal forms (K3 with lam\' = 0, as noted after (A.21))',
-       '(4.33), (A.20), (A.23) applied to (4.31), (4.32), (4.36)')
+       '(3.33), (A.20), (A.23) applied to (3.31), (3.32), (3.36)')
 def _():
     J = Jets('L1 L2 K s'.split())
     x, y = J.x, J.y
@@ -1238,7 +1238,7 @@ def general_M_names(order_phi, order_psi, extra):
 
 
 @check('M1', 'G0: under any M, T -> psi0 T and D -> psi0^2 D, so delta = D/T^2 and sign T are invariant',
-       '(4.1) [trans] with general M; (4.7) [G0jet]')
+       '(3.1) [trans] with general M; (3.7) [G0jet]')
 def _():
     J = Jets(general_M_names(2, 1, 'a10 a01 b10 b01'.split()))
     Phi, psi = general_M(J, 2, 1)
@@ -1251,7 +1251,7 @@ def _():
 
 
 @check('M2', 'fold: under any M, q1 -> psi0^5 p (p +- q)^2/(det DPhi(0))^2 q1, so the sign of q1 is NOT invariant',
-       '(4.10) [Gq1] with general M; e.g. Phi = -id maps (y + q x^2, +-y) to (y - q x^2, +-y)')
+       '(3.10) [Gq1] with general M; e.g. Phi = -id maps (y + q x^2, +-y) to (y - q x^2, +-y)')
 def _():
     J = Jets(general_M_names(2, 1, ['Q']))
     x, y = J.x, J.y
@@ -1272,7 +1272,7 @@ def _():
 
 @check('M3', 'G_r and O_r: the residual scaling Phi = k id gives q_r -> q_r/k^r and l_r -> l_r/k^(2r), '
              'so sign q_r is invariant only for even r, and sign l_r always',
-       '(4.9) [G1], (4.14) [O3] and their higher-r forms')
+       '(3.9) [G1], (3.14) [O3] and their higher-r forms')
 def _():
     J = Jets('k Q L'.split())
     x, y = J.x, J.y
@@ -1289,7 +1289,7 @@ def _():
 
 
 @check('M4', 'nilpotent: under any M, m1 -> psi0^2 m1/p and n1 -> psi0 n1/p, so only sign(m1 n1) is invariant',
-       '(A.14) with general M; (4.23) [Nr2]')
+       '(A.14) with general M; (3.23) [Nr2]')
 def _():
     J = Jets(general_M_names(2, 1, ['m', 'n']))
     x, y = J.x, J.y
@@ -1300,7 +1300,7 @@ def _():
 
 
 @check('M5', 'Hopf: under any M (cubic Phi, quadratic psi), l1 -> l1/(p^2 + q^2), so the sign of l1 is invariant',
-       '(4.20) [lyapab] with general M; (4.14) [O3]', slow=True)
+       '(3.20) [lyapab] with general M; (3.14) [O3]', slow=True)
 def _():
     J = Jets(general_M_names(3, 2, ['l']))
     x, y = J.x, J.y
@@ -1313,7 +1313,7 @@ def _():
 
 
 @check('M6', 'umbilic: under any M, L1 and L2 are unchanged (true moduli)',
-       '(4.33) [L1L2W] with general M; (4.31) [Z1generic]')
+       '(3.33) [L1L2W] with general M; (3.31) [Z1generic]')
 def _():
     J = Jets(general_M_names(2, 1, ['L1', 'L2']))
     x, y = J.x, J.y
@@ -1329,7 +1329,7 @@ def _():
 
 @check('M7', 'hilltops: under any M, K1 and K3 are unchanged and K2 -> sign(s det DPhi(0)) K2, so only |K2| is '
              'invariant; e.g. Phi = (-x, y) maps K2 -> -K2',
-       '(A.20) [K1K2W], (A.21) [divlambda], (A.23) [K3W] with general M; (4.32) [Z1hilltops], (4.36) [Z1bad]')
+       '(A.20) [K1K2W], (A.21) [divlambda], (A.23) [K3W] with general M; (3.32) [Z1hilltops], (3.36) [Z1bad]')
 def _():
     J = Jets(general_M_names(2, 1, ['K']))
     x, y = J.x, J.y
@@ -1338,7 +1338,7 @@ def _():
     D = p * s - q * r                                      # det DPhi(0,0)
 
     def W_after_M(F, lam_prime=False):
-        """W1..W6 of (4.34) for M F, with lam, rho from (A.17), or lam' from (A.21) in place of lam."""
+        """W1..W6 of (3.34) for M F, with lam, rho from (A.17), or lam' from (A.21) in place of lam."""
         c = J.coeffs(J.apply(F, Phi, psi, 2))
         a = [c(n) for n in 'a20 a11 a02'.split()]
         b = [c(n) for n in 'b20 b11 b02'.split()]
@@ -1422,7 +1422,7 @@ def main(argv=None):
             print(f"{c['id']:7s} {c['title']}\n        {c['refs']}")
         return 0
     print('Verification of Appendix A of "A catastrophe theory of vector fields" (Jeffrey & Pereira)')
-    print('Each check is exact symbolic algebra on a general field written as in (4.2).\n')
+    print('Each check is exact symbolic algebra on a general field written as in (3.2).\n')
     counts = {'PASS': 0, 'FAIL': 0, 'ERROR': 0}
     notes = []
     t_all = time.time()
